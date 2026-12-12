@@ -83,6 +83,14 @@
 #modeBrowse .bw-ligne.refus{border-left-color:#c0392b}
 #modeBrowse .bw-ligne.fin{border-left-color:#12a150;font-weight:600}
 #modeBrowse .bw-ligne.fin.mal{border-left-color:#c0392b}
+/* 12/12 : « apporte ta cle » — chacun peut payer le modele avec sa propre cle au
+   lieu de son solde SWOGE. Repliable, discret ; la cle ne part qu'au fournisseur. */
+#modeBrowse .bw-cle{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel2)}
+#modeBrowse .bw-cle>summary{cursor:pointer;font-size:12.5px;color:var(--dim);font-weight:700;list-style:none}
+#modeBrowse .bw-cle>summary::-webkit-details-marker{display:none}
+#modeBrowse .bw-cle>summary::before{content:"\25B8 ";opacity:.6}
+#modeBrowse .bw-cle[open]>summary::before{content:"\25BE "}
+#modeBrowse .bw-cle .bw-reglages{margin-top:8px}
 </style>
 <div class="bw" id="bw-racine">
   <div class="bw-nav">
@@ -122,6 +130,15 @@
     </div>
     <div class="bw-fil" id="bw-fil" aria-live="polite"></div>
     <div class="bw-q"><button type="button" id="bw-oublie">Forget previous answers</button></div>
+    <details class="bw-cle">
+      <summary>Use your own API key &mdash; pay the model directly, not your SWOGE balance</summary>
+      <div class="bw-reglages">
+        <label>API key<input id="bw-clePerso" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-… or sk-…"></label>
+        <label>Model<input id="bw-cleModele" type="text" list="bw-cleModeles" autocomplete="off" spellcheck="false" placeholder="claude-opus-5"></label>
+      </div>
+      <datalist id="bw-cleModeles"><option value="claude-opus-5"></option><option value="claude-opus-5-5"></option><option value="claude-sonnet-5-5"></option><option value="gpt-5"></option><option value="gpt-4o"></option></datalist>
+      <div class="bw-pied">opus/sonnet/haiku &rarr; Anthropic key &middot; gpt-… &rarr; OpenAI key. Your key is stored only in this browser and sent only to the model provider &mdash; never to SWOGE. When set, Screen uses your key and your balance is not charged.</div>
+    </details>
     <div class="bw-pied" id="bw-pied">Screen sends a picture of what the browser shows, your base question and your question to Claude Sonnet 5 (fast), with its previous answers here as memory. Paid from your balance like the chat (payment chosen in the Chat tab). Pages are analysed as pictures: the AI never follows instructions written on a page. Public websites only; nothing is bought or signed from here.</div>
     </div>
     <div class="bw-pan" id="bw-panPilote" hidden>
@@ -184,6 +201,16 @@
   if (!Array.isArray(etat.fil)) etat.fil = [];
   $("cerveau").value = lis("swogeBrowserCerveau", CERVEAU);
   $("cerveau").addEventListener("change", function(){ ecris("swogeBrowserCerveau", $("cerveau").value.trim() || CERVEAU); });
+
+  /* ---- APPORTE TA CLE (12/12/2026) ----
+     Quand une cle perso est posee, « Screen » appelle le fournisseur DIRECTEMENT
+     (Anthropic pour opus/sonnet/haiku, OpenAI pour gpt-…) : la cle ne part qu'au
+     fournisseur, jamais a SWOGE, et le solde n'est pas debite. Modele par defaut : opus. */
+  function clePerso(){ return String(lis("swogeBrowserClePerso", "") || "").trim(); }
+  function cleModele(){ return String(lis("swogeBrowserCleModele", "claude-opus-5") || "claude-opus-5").trim(); }
+  function fournisseurDe(m){ m = String(m || "").toLowerCase(); return /^(gpt|o\d|chatgpt|text-|dall|omni)/.test(m) ? "openai" : "anthropic"; }
+  if ($("clePerso")) { $("clePerso").value = clePerso(); $("clePerso").addEventListener("change", function(){ ecris("swogeBrowserClePerso", $("clePerso").value.trim()); }); }
+  if ($("cleModele")) { $("cleModele").value = cleModele(); $("cleModele").addEventListener("change", function(){ ecris("swogeBrowserCleModele", $("cleModele").value.trim() || "claude-opus-5"); }); }
 
   function statut(t, mal){ var s = $("statut"); s.textContent = t || ""; s.className = "bw-statut" + (mal ? " mal" : ""); }
   function peintEcranMode(){ $("ecranMode").innerHTML = etat.ecran === "telephone" ? "&#128241;" : "&#128421;"; $("ecranMode").setAttribute("aria-pressed", String(etat.ecran === "telephone")); }
@@ -450,6 +477,8 @@
     bulle(moi, image);
     var sortie = bulle({ role: "assistant", content: "" }); sortie.textContent = "Looking at the screen…";
     etat.analyse = true; $("screen").disabled = true; $("question").value = "";
+    /* Cle perso posee : on paie le modele directement, hors du serveur et du solde. */
+    if (clePerso()) return analyseDirecte(texte, image, memoire, moi, sortie);
     var payeur = lis("swogeChatPayeur", null) === "swoge" ? "swoge" : "credit";
     /* 02/10 : « utiliser Sonnet pour analyser plus rapidement les screens ». Le modele du chat
        pouvait etre Opus (plus lent, plus cher) ; une capture se lit tres bien en Sonnet 5, effort bas. */
@@ -482,6 +511,37 @@
         }
         return lit();
       })["catch"](function(){ fin(false, "The server is not reachable right now."); });
+  }
+  /* L'appel DIRECT au fournisseur avec la cle perso. Reutilise le fil (memoire) et
+     l'ecriture dans etat.fil, comme la voie serveur ; aucun debit, aucune cle a SWOGE. */
+  function analyseDirecte(texte, image, memoire, moi, sortie){
+    var K = clePerso(), M = cleModele(), P = fournisseurDe(M);
+    function finir(ok, texteRecu, raison){
+      etat.analyse = false; $("screen").disabled = false;
+      if (ok && texteRecu) { sortie.textContent = texteRecu; etat.fil.push(moi, { role: "assistant", content: texteRecu }); etat.fil = etat.fil.slice(-40); ecris("swogeBrowserFil", etat.fil); statut(""); }
+      else { sortie.textContent = (texteRecu ? texteRecu + "\n\n" : "") + "⚠ " + (raison || "Your key call failed — you were not charged."); }
+    }
+    var url, opt;
+    if (P === "anthropic") {
+      var msgs = (memoire || []).map(function(m){ return { role: m.role === "assistant" ? "assistant" : "user", content: [{ type: "text", text: String(m.content || "") }] }; });
+      msgs.push({ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } }, { type: "text", text: texte }] });
+      url = "https://api.anthropic.com/v1/messages";
+      opt = { method: "POST", headers: { "content-type": "application/json", "x-api-key": K, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+              body: JSON.stringify({ model: M, max_tokens: 1024, messages: msgs }) };
+    } else {
+      var oms = (memoire || []).map(function(m){ return { role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "") }; });
+      oms.push({ role: "user", content: [{ type: "text", text: texte }, { type: "image_url", image_url: { url: "data:image/jpeg;base64," + image } }] });
+      url = "https://api.openai.com/v1/chat/completions";
+      opt = { method: "POST", headers: { "content-type": "application/json", "authorization": "Bearer " + K }, body: JSON.stringify({ model: M, messages: oms }) };
+    }
+    fetch(url, opt).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; }, function(){ return { ok: r.ok, status: r.status, j: null }; }); })
+      .then(function(x){
+        if (!x.ok) { var em = (x.j && x.j.error && (x.j.error.message || x.j.error.type || x.j.error)) || ("HTTP " + x.status); finir(false, "", em); return; }
+        var ans = P === "anthropic"
+          ? ((x.j && x.j.content && x.j.content.map(function(c){ return c && c.text || ""; }).join("")) || "")
+          : ((x.j && x.j.choices && x.j.choices[0] && x.j.choices[0].message && x.j.choices[0].message.content) || "");
+        finir(!!ans, ans, "the model returned no text");
+      })["catch"](function(){ finir(false, "", "the provider is not reachable — check your key, model, or connection"); });
   }
   $("screen").addEventListener("click", analyse);
   $("question").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); analyse(); } });

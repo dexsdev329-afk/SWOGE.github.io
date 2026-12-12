@@ -2375,6 +2375,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
         <label>Max steps<input id="bw-etapes" type="number" min="1" max="300" step="1" value="60"></label>
         <label>AI budget ($)<input id="bw-budget" type="number" min="0.05" max="20" step="0.05" value="1"></label>
       </div>
+      <div class="bw-pied">Set your own API key in the <b>Ask</b> tab to run the autopilot on your key — your balance is not charged, your typed model is used, and the step/time limits still apply.</div>
       <label class="bw-reel"><input type="checkbox" id="bw-reel"> Real money on this site</label>
       <div class="bw-reglages" id="bw-limites" hidden>
         <label>Max bet<input id="bw-mise" type="number" min="0" step="any" placeholder="e.g. 5"></label>
@@ -2860,8 +2861,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     /* En mode blackjack, le but n'est pas obligatoire : le mode EST le but. */
     if (but.length < 3 && !$("bj").checked) { statut("Write what the autopilot should do.", true); $("but").focus(); return; }
     if ($("bj").checked && but.length < 3) but = "Play blackjack with basic strategy";
-    var corps = { but: but, modele: $("piloteModele").value, etapesMax: Number($("etapes").value) || 60, budgetUsd: Number($("budget").value) || 1,
+    var corps = { but: but, modele: clePerso() ? cleModele() : $("piloteModele").value, etapesMax: Number($("etapes").value) || 60, budgetUsd: Number($("budget").value) || 1,
                   payeur: lis("swogeChatPayeur", null) === "swoge" ? "swoge" : "credit", ecran: etat.ecran };
+    /* BYOK : si une cle perso est posee (panneau Ask), l'Autopilot l'utilise — le
+       serveur appelle le fournisseur avec elle et ne debite pas le solde. */
+    if (clePerso()) corps.cleClient = clePerso();
     if ($("reel").checked) {
       var mise = Number($("mise").value), perte = Number($("perte").value);
       if (!(mise > 0 && perte > 0)) { statut("Real money: set a max bet and when to stop.", true); return; }

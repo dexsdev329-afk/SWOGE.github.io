@@ -2500,16 +2500,16 @@ function servir(q, r, f, type) {
     /* 30/09 : relue — SwoleMind et SwogeAgentic reunis sous « Agents », OSINT et eSIM devenus
        deux de ses onglets, Polymarket Edge retire ; Perp, Predict, Agent Store, Polymarket AI ajoutes.
        01/10 : SWOGE AI, Perp, Predict et Polymarket AI reunis sous « AI Trading » (onglets en tete). */
-    ok(col.liens.join(',') === 'index.html,games.html,swogebet.html,swoge_wallet.html*,'
-         + 'swoge_ai.html,swoge_agents.html,studio.html,launchpad.html,whitepaper.html',   /* 01/10 : l Agent Store est un onglet d Agents ; 02/10 : le Launchpad entre au menu ; 12/10 : le Studio (studio.html) apres Agents */
+    /* 26/12/2026 : Casino (games.html) et Sports (swogebet.html) retires du menu. */
+    ok(col.liens.join(',') === 'index.html,swoge_wallet.html*,'
+         + 'swoge_ai.html,swoge_agents.html,studio.html,launchpad.html,whitepaper.html',
        'le menu de gauche est celui du site, dans le meme ordre, et « Wallet » y est'
        + ' marque page courante (' + col.liens.join(', ') + ')');
     ok(col.reseaux === 3, 'les trois liens du site sont sous le menu');
     ok(col.vers.indexOf('nexus.html') >= 0,
        'la colonne de droite mene a SWOGE World');
-    ok(col.vers.some((h) => /swoge_blackjack\.html/.test(h)),
-       'a une table de blackjack');
-    ok(col.vers.indexOf('games.html') >= 0, 'et au reste des jeux');
+    /* 26/12/2026 : la table de blackjack et le hall des jeux (games.html) sont
+       retires — la colonne de droite ne mene plus qu au monde (SWOGE World). */
     ok(col.films >= 3, 'chacune montre le lieu, film ou affiche (' + col.films + ')');
     /* Et ces pages EXISTENT. Une carte qui mene a un 404 est pire qu'une carte
        absente : elle promet un endroit ou depenser, et elle renvoie une erreur.

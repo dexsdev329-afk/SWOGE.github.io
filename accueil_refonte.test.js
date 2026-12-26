@@ -25,12 +25,13 @@ const POLY = { evidence: { tested: 1458, proven: 1, bar: 3.98, minWindows: 50 } 
 console.log('-- 1. les fichiers --');
 const src = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
 /* 14/10/2026 : colonie.webp et accueil_colonie.mp4 restent dans le depot, plus dans la page. */
-for (const f of ['hero', 'ia', 'jeux', 'bet', 'agents', 'economie', 'wallet', 'cta']) {
+/* 26/12/2026 : bet.webp et accueil_bet.mp4 restent dans le depot, plus dans la page (section SWOGE BET retiree). */
+for (const f of ['hero', 'ia', 'jeux', 'agents', 'economie', 'wallet', 'cta']) {
   const p = path.join(SITE, 'img/site/accueil/' + f + '.webp');
   ok(fs.existsSync(p) && fs.statSync(p).size < 200 * 1024 && src.includes('img/site/accueil/' + f + '.webp'), f + '.webp : present, sous 200 Ko, utilise');
 }
 /* 01/10 : « manque des videos a animer » — les visuels sont des films (huit depuis le 14/10). */
-for (const f of ['hero', 'jeux', 'cta', 'ia', 'bet', 'agents', 'economie', 'wallet']) {
+for (const f of ['hero', 'jeux', 'cta', 'ia', 'agents', 'economie', 'wallet']) {
   const p = path.join(SITE, 'media/accueil_' + f + '.mp4');
   ok(fs.existsSync(p) && fs.statSync(p).size < 1.5 * 1024 * 1024 && src.includes('media/accueil_' + f + '.mp4'), 'accueil_' + f + '.mp4 : present, sous 1,5 Mo, utilise');
 }
@@ -66,14 +67,15 @@ ok(!/24\/7|Fastest withdrawals|Provably fair/i.test(src.replace(/<!--[\s\S]*?-->
     const { page, ctx, vus } = await ouvre(1440);
     const ordre = await page.evaluate(() => {
       const t = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : -1; };
-      return [t('.sw-haut'), t('.acc-hero'), t('#accTEco'), t('#accTIa'), t('#accTJeu'), t('#accTBet'), t('#accTAg'), t('#accTSw'), t('#accTWal'), t('#accTCta'), t('.acc-pied')];
+      return [t('.sw-haut'), t('.acc-hero'), t('#accTEco'), t('#accTIa'), t('#accTJeu'), t('#accTAg'), t('#accTSw'), t('#accTWal'), t('#accTCta'), t('.acc-pied')];
     });
-    ok(ordre.every((y, i) => y >= 0 && (i === 0 || y > ordre[i - 1])), 'en-tete, heros, ecosysteme, IA, jeu, SWOGE BET, agents, $SWOGE, portefeuille, dernier appel, pied — dans cet ordre');
-    const garde = await page.evaluate(() => ['#ecoCarte', '#gxRangCarte', '#gxMonde2', '#gxMonde3', '#gxSports', '.ia-liste', '.carte.bonus', '.univers', '#cxVoile'].filter((s) => !document.querySelector(s)));
-    ok(garde.length === 0, 'tout ce qui vivait avant est encore la (economie, classement, offre, liste IA, sport, univers, connexion) ' + garde.join(' '));
+    /* 26/12/2026 : la section SWOGE BET (paris) est retiree avec son widget #gxSports. */
+    ok(ordre.every((y, i) => y >= 0 && (i === 0 || y > ordre[i - 1])), 'en-tete, heros, ecosysteme, IA, jeu, agents, $SWOGE, portefeuille, dernier appel, pied — dans cet ordre');
+    const garde = await page.evaluate(() => ['#ecoCarte', '#gxRangCarte', '#gxMonde2', '#gxMonde3', '.ia-liste', '.carte.bonus', '.univers', '#cxVoile'].filter((s) => !document.querySelector(s)));
+    ok(garde.length === 0, 'tout ce qui vivait avant est encore la (economie, classement, offre, liste IA, univers, connexion) ' + garde.join(' '));
     /* Les films neufs (media/accueil_*) ; ceux d avant (casino, sport, arcade, poker, roulette) restent tels quels. */
     const films = await page.evaluate(() => [...document.querySelectorAll('main.acc video.film')].map((v) => ({ d: v.getAttribute('data-src'), s: v.getAttribute('src') })).filter((f) => /accueil_/.test(f.d || f.s || '')));
-    ok(films.length === 8 && films.filter((f) => f.d).length === 7 && !films.find((f) => /wallet/.test(f.d || '')).s, 'huit films ; hors du heros, aucun ne se charge avant d approcher de l ecran ' + JSON.stringify(films));
+    ok(films.length === 7 && films.filter((f) => f.d).length === 6 && !films.find((f) => /wallet/.test(f.d || '')).s, 'sept films (SWOGE BET retire) ; hors du heros, aucun ne se charge avant d approcher de l ecran ' + JSON.stringify(films));
     await page.evaluate(() => document.querySelector('video[data-src*="wallet"]').scrollIntoView());
     await page.waitForFunction(() => !!document.querySelector('video[data-src*="wallet"]').getAttribute('src'), null, { timeout: 5000 });
     ok(true, 'arrive a l ecran, le film du portefeuille se charge et joue');

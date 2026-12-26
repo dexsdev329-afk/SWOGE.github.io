@@ -58,7 +58,7 @@
  * une fois par session pour savoir si le serveur en a une plus recente.
  * Sans ca, un joueur garde des semaines une version corrigee depuis
  * longtemps. `node cache_marqueur.test.js` donne la valeur a ecrire. */
-var MARQUE_PAGE = '41faa55a';
+var MARQUE_PAGE = '4872aa8a';
 (function(){
   try{
     if(!window.fetch || !window.sessionStorage) return;
@@ -697,8 +697,6 @@ th:last-child,td:last-child{padding-right:18px}
   </a>
   <nav class="sw-nav">
     <a href="index.html"><span class="ic">&#127968;</span>Home</a>
-    <a href="games.html"><span class="ic">&#127920;</span>Casino</a>
-    <a href="swogebet.html"><span class="ic">&#9917;</span>Sports</a>
     <a href="swoge_wallet.html"><span class="ic">&#129433;</span>Wallet</a>
     <a href="swoge_ai.html" class="on" aria-current="page"><span class="ic">&#129302;</span>AI Trading</a>
     <a href="swoge_agents.html"><span class="ic">&#129504;</span>Agents</a>
@@ -723,7 +721,6 @@ th:last-child,td:last-child{padding-right:18px}
     <a href="#" data-panel="wallet">&#128091; My Wallet</a>
     <a href="#" data-panel="quests">&#127919; Daily Quests</a>
     <div class="msep"></div>
-    <a href="games.html">&#127918; Other games</a>
     <a href="index.html">&#127968; Home</a>
   </div>
 </header>
@@ -1088,7 +1085,7 @@ th:last-child,td:last-child{padding-right:18px}
      Cette page n'ouvre aucune socket de jeu elle-meme, et elle le DIT : le
      marqueur doit etre pose AVANT le fichier, il est lu au premier passage. -->
 <script>window.SWOGE_SOCKET = 'aucune';</script>
-<script src="stakebubble.min.js?v=a481bde5"></script>
+<script src="stakebubble.min.js?v=6c632055"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
 <script src="swogebuy.js?v=9d7c39e5"></script>
 <script>

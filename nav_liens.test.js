@@ -17,7 +17,9 @@ const ok = (c, m) => { n++; if (c) console.log('  ok   ' + m); else { rates++; c
   await new Promise((s) => srv.listen(0, '127.0.0.1', s));
   const port = srv.address().port, nav = await chromium.launch();
   const PAGES = fs.readdirSync(SITE).filter((f) => f.endsWith('.html') && /a\[href\], button\{ *pointer-events:none/.test(fs.readFileSync(path.join(SITE, f), 'utf8')));
-  ok(PAGES.includes('index.html') && PAGES.includes('games.html'), 'les pages qui eteignent leurs liens par defaut : ' + PAGES.join(', '));
+  /* 26/12/2026 : le Casino (games.html) est retire — devenu un renvoi. L accueil
+     reste la page qui eteint ses liens par defaut. */
+  ok(PAGES.includes('index.html'), 'les pages qui eteignent leurs liens par defaut : ' + PAGES.join(', '));
   for (const f of PAGES) for (const w of [1280, 390]) {
     const ctx = await nav.newContext({ viewport: { width: w, height: 900 } }), p = await ctx.newPage();
     await p.route((u) => !u.href.startsWith('http://127.0.0.1:' + port), (r) => r.abort());
@@ -39,7 +41,9 @@ const ok = (c, m) => { n++; if (c) console.log('  ok   ' + m); else { rates++; c
     /* 12/10 : « tres propre fait ca » — la maquette blanche du Studio devient studio.html, et son entree
        entre au menu juste apres Agents, comme sur la maquette (une nouvelle adresse : swoge_studio.html
        reste le renvoi vers SwoleMind). */
-    const MENU = 'index.html,games.html,swogebet.html,swoge_wallet.html,swoge_ai.html,swoge_agents.html,studio.html,launchpad.html,whitepaper.html';
+    /* 26/12/2026 : Casino (games.html) et Sports (swogebet.html) retires du menu
+       commun — ne restent que les pages vivantes. */
+    const MENU = 'index.html,swoge_wallet.html,swoge_ai.html,swoge_agents.html,studio.html,launchpad.html,whitepaper.html';
     ok(menu.map((x) => x.h).join(',') === MENU && !morts.length, f + ' a ' + w + ' px : les ' + menu.length + ' entrees du menu commun, dans l ordre, recoivent le clic' + (morts.length ? ' [mortes : ' + morts.join(', ') + ']' : '') + (menu.map((x) => x.h).join(',') === MENU ? '' : ' [menu : ' + menu.map((x) => x.h).join(', ') + ']'));
     await ctx.close();
   }

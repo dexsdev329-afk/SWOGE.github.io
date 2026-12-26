@@ -1162,7 +1162,6 @@
       '<a href="#" data-panel="wd">🏧 Withdraw</a>' +
       '<a href="#" data-panel="quests">🎯 Daily Quests</a>' +
       '<div class="msep"></div>' +
-      (ici === 'games.html' ? '' : '<a href="games.html">🎮 Other games</a>') +
       '<a href="index.html">🏠 Home</a>';
     (document.body || document.documentElement).appendChild(m);
     m.addEventListener('click', function (e) {

@@ -67,15 +67,8 @@ const servirLeSite = async () => {
    verifier que la page qu on a sous les yeux. */
 const PAGES = [
   { f: 'index.html', porte: '.cx-wallet' },
-  { f: 'games.html', porte: '.cx-wallet' },
 ];
-/* ---- LA PAGE DE PARIS A SA PROPRE PORTE ----
- * Son « CONNECT WALLET » n ouvre pas celle de `stakebubble.js` : elle porte
- * ses propres panneaux, et `#connectBtn` ouvre `#box-email`. C est un autre
- * chemin, verifie plus bas — le confondre avec l autre aurait fait echouer
- * l essai sur un comportement correct, ce qui est arrive a sa premiere
- * version. */
-const PARIS = { f: 'swogebet.html', porte: '#connectBtn', boite: 'box-email' };
+/* 26/12/2026 : swogebet.html (la page de paris) retiree — son bloc est retire. */
 
 (async () => {
   const site = await servirLeSite();
@@ -172,41 +165,6 @@ const PARIS = { f: 'swogebet.html', porte: '#connectBtn', boite: 'box-email' };
     await ctx.close();
   }
 
-  console.log(`\n-- ${PARIS.f} : sa porte a elle --`);
-  {
-    const ctx = await nav.newContext({ viewport: { width: 1400, height: 900 } });
-    const p = await ctx.newPage();
-    const err = []; p.on('pageerror', (e) => err.push(e.message));
-    await p.goto(`http://127.0.0.1:${site.port}/${PARIS.f}`, { waitUntil: 'load' });
-    await p.waitForTimeout(1600);
-    await p.click(PARIS.porte, { timeout: 8000 });
-    await p.waitForTimeout(600);
-    const vu = await p.evaluate((id) => {
-      const b = document.getElementById(id);
-      if (!b || !b.classList.contains('show')) return null;
-      const l = [...b.querySelectorAll('button, input, a.abtn')].map((e) => ({
-        t: (e.textContent || e.placeholder || e.type || '').trim().slice(0, 22),
-        pe: getComputedStyle(e).pointerEvents }));
-      return { voile: !!document.querySelector('#ovl.show'), elements: l };
-    }, PARIS.boite);
-    ok(!!vu && vu.voile, `${PARIS.f} : « CONNECT WALLET » ouvre son panneau a elle`);
-    if (vu) {
-      const morts = vu.elements.filter((e) => e.pe === 'none');
-      ok(morts.length === 0,
-         morts.length
-           ? `${PARIS.f} : ${morts.length} element(s) muet(s) : ${morts.map((m) => m.t).join(', ')}`
-           : `${PARIS.f} : ses ${vu.elements.length} boutons et champs repondent tous au doigt`);
-      /* Et l on en presse un pour de vrai. */
-      let presse = true;
-      try { await p.click(`#${PARIS.boite} [data-close]`, { timeout: 5000 }); }
-      catch (e) { presse = false; }
-      await p.waitForTimeout(300);
-      const partie = await p.evaluate(() => !document.querySelector('#ovl.show'));
-      ok(presse && partie, `${PARIS.f} : « Close » referme le panneau`);
-    }
-    ok(err.length === 0, `${PARIS.f} : aucune erreur de page${err.length ? ' — ' + err[0] : ''}`);
-    await ctx.close();
-  }
 
   await nav.close(); site.stop();
   console.log(`\nporte_clic.test.js : ${n} verifications, ${echecs} echec(s)`);

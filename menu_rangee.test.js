@@ -39,7 +39,8 @@ const ok = (c, m) => { n++; if (c) console.log('  ok   ' + m); else { rates++; c
 
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp',
             '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json' };
-const MENU = 'index.html,games.html,swogebet.html,swoge_wallet.html,swoge_ai.html,swoge_agents.html,studio.html,launchpad.html,whitepaper.html';
+/* 26/12/2026 : Casino (games.html) et Sports (swogebet.html) retires du menu commun. */
+const MENU = 'index.html,swoge_wallet.html,swoge_ai.html,swoge_agents.html,studio.html,launchpad.html,whitepaper.html';
 const LARGEURS = [[320, 640], [390, 844], [768, 1000], [1024, 768], [1280, 800], [1360, 768]];
 
 (async () => {
@@ -59,7 +60,9 @@ const LARGEURS = [[320, 640], [390, 844], [768, 1000], [1024, 768], [1280, 800],
 
   const pages = fs.readdirSync(SITE).filter((f) => f.endsWith('.html'))
     .filter((f) => /<aside class="sw-cote">/.test(fs.readFileSync(path.join(SITE, f), 'utf8'))).sort();
-  ok(pages.length >= 30 && pages.includes('swoge_agents.html') && pages.includes('launchpad.html'),
+  /* 26/12/2026 : 18 pages casino/paris/jeux retirees (devenues des renvois) ne
+     portent plus la colonne ; le seuil passe de 30 a 15, les pages vivantes la gardent. */
+  ok(pages.length >= 15 && pages.includes('swoge_agents.html') && pages.includes('launchpad.html'),
      pages.length + ' pages portent la colonne du menu commun');
 
   const mesure = () => {

@@ -96,9 +96,10 @@ const poseLeTiroir = () => {
   /* Le defaut qu on evite se voit dans le FICHIER, pas a l ecran : une page
      qui aurait garde sa copie marcherait parfaitement — jusqu au premier
      changement, qui ne la toucherait pas. */
-  const src = { index: fs.readFileSync(path.join(SITE, 'index.html'), 'utf8'),
-                games: fs.readFileSync(path.join(SITE, 'games.html'), 'utf8') };
-  for (const k of ['index', 'games']) {
+  /* 26/12/2026 : games.html (le hall) est retire — devenu un renvoi. Le menu du
+     compte vit toujours dans swogeprofil.js ; on le verifie sur l accueil. */
+  const src = { index: fs.readFileSync(path.join(SITE, 'index.html'), 'utf8') };
+  for (const k of ['index']) {
     ok(/<script src="swogeprofil\.js\?v=[0-9a-f]{8}"/.test(src[k]),
        `${k}.html charge le fichier partage, avec son marqueur de cache`);
     ok(!/function\s+duTiroir\s*\(/.test(src[k]),
@@ -109,7 +110,7 @@ const poseLeTiroir = () => {
      'et le fichier est SUIVI par le mecanisme des marqueurs : sans cela, un'
      + ' navigateur garderait l ancien menu apres la prochaine correction');
 
-  for (const page of ['index.html', 'games.html']) {
+  for (const page of ['index.html']) {
     console.log(`\n-- ${page} : sans compte --`);
     const ctx = await nav.newContext({ viewport: { width: 1400, height: 900 } });
     const p = await ctx.newPage();

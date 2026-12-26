@@ -55,7 +55,10 @@ const srv = http.createServer((q, r) => {
   /* 15/10/2026 : SWOGE Agents passe a son tour au sombre (la charte de SWOGE AI, demande du
      proprietaire). Meme regle que pour swoge_ai.html : le film clair ne la porte plus, son heros
      joue lui-meme media/fond_agents, retourne en nuit — et ce film garde son budget. */
-  const attendues = ['games.html', 'swogebet.html', 'whitepaper.html', 'swoge_wallet.html'];
+  /* 26/12/2026 : games.html (casino) et swogebet.html (paris) retires — devenus des
+     renvois, ils ne portent plus de fond anime. Les pages claires restantes sont
+     cinema, smart money, le portefeuille et le whitepaper. */
+  const attendues = ['swoge_cinema.html', 'swoge_smart_money.html', 'whitepaper.html', 'swoge_wallet.html'];
   ok(attendues.every((a) => PAGES.some((p) => p.f === a)) && !PAGES.some((p) => /^swoge_(perp|predict|sol_ai|eth_ai|colonies|polymarket_ai|agents)\.html$/.test(p.f)),
      'les quatre pages claires du menu ont leur fond, aucune page retiree ni sombre n en porte (' + PAGES.map((p) => p.f + ':' + p.nom).join(', ') + ')');
   {
@@ -118,13 +121,13 @@ const srv = http.createServer((q, r) => {
 
   console.log('\n-- et il ne coute rien a qui n en veut pas --');
   {
-    const { ctx, page } = await ouvre('games.html', 1440, 900, { reducedMotion: 'reduce' });
+    const { ctx, page } = await ouvre('whitepaper.html', 1440, 900, { reducedMotion: 'reduce' });
     const m = await lit(page);
     ok(m && m.affiche && !m.film, 'moins de mouvement demande : l affiche seule, aucun film');
     await ctx.close();
   }
   {
-    const { ctx, page } = await ouvre('swogebet.html', 390, 844);
+    const { ctx, page } = await ouvre('swoge_cinema.html', 390, 844);
     const m = await lit(page);
     ok(m && m.affiche && !m.film, 'sous 700 pixels : l affiche seule — le centre du film est vide en portrait');
     await ctx.close();

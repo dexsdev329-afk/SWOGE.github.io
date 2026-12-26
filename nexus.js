@@ -1990,7 +1990,7 @@
          rendrait la main a cette regle-la et le message resterait cache —
          ecrit, mais invisible. */
       if (!SKIN_POSSEDE) {
-        elVide.innerHTML = 'No character yet — <a href="games.html?open=sk">pick one</a> to get stats and gear.';
+        elVide.textContent = 'No character yet.';
         elVide.style.display = 'block';
       } else if (!FICHE) {
         elVide.textContent = 'Loading your character…';

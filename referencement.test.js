@@ -110,7 +110,9 @@ console.log('\n-- la page 404 --');
   /* Elle peut etre servie sous /a/b/c : un lien relatif y menerait ailleurs. */
   const relatifs = [...s.matchAll(/<a[^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !h.startsWith('/'));
   ok(relatifs.length === 0, relatifs.length ? `liens relatifs : ${relatifs.join(', ')}` : 'et tous ses liens sont absolus');
-  for (const h of ['/', '/games.html', '/swogebet.html', '/swoge_ai.html', '/studio.html', '/launchpad.html', '/whitepaper.html'])
+  /* Casino (games.html) et paris (swogebet.html) retires le 26/12/2026 : devenus
+     des renvois, plus aucun menu ni la 404 n y mene. La 404 mene aux pages vivantes. */
+  for (const h of ['/', '/swoge_ai.html', '/studio.html', '/launchpad.html', '/whitepaper.html'])
     ok(s.includes(`href="${h}"`), `  elle mene a ${h}`);
 }
 

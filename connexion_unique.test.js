@@ -62,7 +62,7 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript',
   const ECRANS = [{ nom: 'telephone', w: 390, h: 844 },
                   { nom: 'ecran large', w: 1400, h: 900 }];
 
-  for (const page of ['index.html', 'games.html']) {
+  for (const page of ['index.html']) {
     console.log(`\n-- ${page} --`);
     for (const e of ECRANS) {
       const ctx = await nav.newContext({ viewport: { width: e.w, height: e.h } });
@@ -154,7 +154,8 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript',
     });
     const p = await ctx.newPage();
     await p.route('**/cdnjs.cloudflare.com/**', (r) => r.abort());
-    await p.goto(`http://127.0.0.1:${s.address().port}/games.html`, { waitUntil: 'domcontentloaded' });
+    /* 26/12/2026 : games.html (le hall) retire — on verifie la reconnexion sur l accueil. */
+    await p.goto(`http://127.0.0.1:${s.address().port}/index.html`, { waitUntil: 'domcontentloaded' });
     await p.waitForTimeout(2500);
     const etat = await p.evaluate(() => ({
       compte: !document.getElementById('cxCompte').hidden,
@@ -235,7 +236,7 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript',
    * second chemin vers une session serait un second chemin vers l argent.
    */
   console.log('\n-- le bouton de connexion ouvre la porte qui SIGNE --');
-  for (const page of ['index.html', 'games.html']) {
+  for (const page of ['index.html']) {
     const ctx = await nav.newContext({ viewport: { width: 1400, height: 900 } });
     const p = await ctx.newPage();
     await p.route('**/cdnjs.cloudflare.com/**', (r) => r.abort());
@@ -289,7 +290,7 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript',
    * mene toujours au jeu passe le premier, un lien mort passe le second.
    */
   console.log('\n-- la marque mene au monde, ou demande d abord --');
-  for (const page of ['index.html', 'games.html']) {
+  for (const page of ['index.html']) {
     /* ---- PAS CONNECTE : ON DEMANDE, ON NE NAVIGUE PAS ---- */
     {
       const ctx = await nav.newContext({ viewport: { width: 1400, height: 900 } });

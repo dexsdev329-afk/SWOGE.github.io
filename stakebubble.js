@@ -3553,7 +3553,6 @@
    * pour ce qu'on ouvre une fois par semaine.
    */
   var AILLEURS = [
-    ['games.html', '\uD83C\uDFAE Other games'],
     /* Le portefeuille n'est plus une rangee d'ici : il a son rond en bas a
        droite de chaque page (`walletMonte`), et une rangee de plus ne
        faisait que le repeter. */
@@ -4080,16 +4079,10 @@
    * passerait devant le jeu pour rendre un service que la barre du navigateur
    * rend deja.
    */
-  var MAISON = [
-    { u: 'swoge_blackjack.html?table=or', n: 'Blackjack' },
-    { u: 'swoge_spin.html', n: 'Spin' },
-    { u: 'swoge_casino.html?game=holdem', n: "Hold'em" },
-    { u: 'swoge_casino.html?game=three', n: 'Three Card' },
-    { u: 'swoge_casino.html?game=mines', n: 'Mines' },
-    { u: 'swoge_casino.html?game=hilo', n: 'Hi-Lo' },
-    { u: 'plinko.html', n: 'Plinko' },
-    { u: 'swoge_smash.html', n: 'Smash' }
-  ];
+  /* Les jeux de casino ont ete retires du site (12/2026) : la liste est vide,
+     donc `jeuCourant()` renvoie toujours -1 et la fleche flottante ne monte
+     sur aucune page. On garde la mecanique au cas ou une liste reviendrait. */
+  var MAISON = [];
 
   /* Ou sommes-nous dans la liste ? Le fichier ET le parametre : trois de ces
      jeux vivent dans `swoge_casino.html` et ne se distinguent que par lui. */

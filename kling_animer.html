@@ -517,7 +517,7 @@ button[disabled]{ opacity:.45; cursor:default; }
   if (b) b.addEventListener("click", function(){
     if (window.swogeConnexion && typeof window.swogeConnexion.ouvre === "function") return ouvre();
     b.disabled = true; b.textContent = "Loading…";
-    var s = document.createElement("script"); s.src = "stakebubble.min.js?v=a481bde5";
+    var s = document.createElement("script"); s.src = "stakebubble.min.js?v=6c632055";
     s.onload = function(){ b.disabled = false; b.textContent = "Sign in with your wallet"; if (window.swogeConnexion) ouvre(); };
     s.onerror = function(){ b.disabled = false; b.textContent = "Sign-in could not load — reload the page"; };
     document.body.appendChild(s);

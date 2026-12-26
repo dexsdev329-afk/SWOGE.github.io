@@ -910,8 +910,6 @@ body{ background:#F7F9FC; }
            que de ne rien faire. Une entree marquee « ici » qui n est pas
            cliquable se lit comme desactivee. -->
       <a href="index.html" class="vif on"><span class="ic">&#127968;</span>Home</a>
-      <a href="games.html" class="vif"><span class="ic">&#127920;</span>Casino</a>
-      <a href="swogebet.html" class="vif"><span class="ic">&#9917;</span>Sports</a>
       <!-- ---- QUATRE ENTREES SONT PARTIES ----
            Arcade, Rewards, Leaderboard et $SWOGE ne menaient nulle part. Un
            menu ou une entree sur deux ne repond pas n'apprend pas la patience
@@ -1036,37 +1034,7 @@ body{ background:#F7F9FC; }
       <div class="acc-tete"><small>THE ECOSYSTEM</small><h2 id="accTEco">One world, every way to play</h2>
         <p>Every door below leads to a page that exists and runs today.</p></div>
       <section class="univers">
-        <article class="uni">
-          <video class="film" src="media/doge_casino.mp4" poster="img/site/doge_casino_poster.webp"
-                 muted autoplay loop playsinline disablepictureinpicture
-                 aria-hidden="true"></video><div class="voile"></div>
-          <div class="dit"><b>CASINO</b><i>Spin. Bet. Win.</i>
-            <a class="sw-b vif" href="games.html">EXPLORE</a></div>
-        </article>
-        <article class="uni">
-          <video class="film" src="media/doge_sport.mp4" poster="img/site/doge_sport_poster.webp"
-                 muted autoplay loop playsinline disablepictureinpicture
-                 aria-hidden="true"></video><div class="voile"></div>
-          <div class="dit"><b>SPORTS</b><i>Back Your Team.</i>
-            <a class="sw-b vif" href="swogebet.html">BET NOW</a></div>
-        </article>
-        <!-- L'arcade attend la connexion du portefeuille. Le bouton le DIT au
-             lieu de mentir : « PLAY NOW » sur un bouton qui ne joue pas est
-             exactement ce qu'on evite partout ailleurs sur cette page. -->
-        <article class="uni">
-          <video class="film" src="media/doge_arcade.mp4" poster="img/site/doge_arcade_poster.webp"
-                 muted autoplay loop playsinline disablepictureinpicture
-                 aria-hidden="true"></video><div class="voile"></div>
-          <!-- ---- L ARCADE MENE A LA BORNE, PAS A LA PLACE ----
-               Meme correction que sur `games.html` : le bouton disait
-               « CONNECT WALLET FIRST » et ne faisait rien, connecte ou pas —
-               la page etant une maquette, c etait honnete mais sterile. Il
-               mene maintenant a la SALLE d arcade du monde, directement.
-               Connecte, on y arrive ; sinon, la porte de connexion s ouvre
-               d abord, via `swogecx.js`. -->
-          <div class="dit"><b>ARCADE</b><i>Play. Compete. Earn.</i>
-            <a class="sw-b vif" id="gxArcade" href="nexus.html?salle=arcade">ENTER ARCADE</a></div>
-        </article>
+        <!-- Casino, Sports et Arcade retires le 26/12/2026 (demande du proprietaire). -->
         <!-- ---- ACHETER LE JETON, DEPUIS L ACCUEIL ----
              Cette carte disait « REWARDS / VIEW REWARDS » avec un bouton qui ne
              menait nulle part : aucune page de recompenses n existe, et un
@@ -1127,8 +1095,7 @@ body{ background:#F7F9FC; }
                muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
         <div class="voile"></div>
         <div class="acc-tete clair"><small>THE GAMING WORLD</small><h2 id="accTJeu">Play, climb, own your character</h2>
-          <p>Casino tables, an arcade and an open world where characters climb to level 20.</p>
-          <a class="sw-b sw-b-plein vif" href="games.html">OPEN THE CASINO &nbsp;&rarr;</a></div>
+          <p>Casino tables, an arcade and an open world where characters climb to level 20.</p></div>
       </div>
       <div class="acc-trio">
         <div class="carte carte-p" id="gxRangCarte" hidden>
@@ -1144,37 +1111,6 @@ body{ background:#F7F9FC; }
             <em>ENTER THE WORLD &rarr;</em>
           </div>
         </a>
-        <a class="carte salon vif" href="swoge_poker.html">
-          <video class="film" src="media/poker_live.mp4" poster="img/site/poker_live_poster.webp"
-                 muted autoplay loop playsinline disablepictureinpicture
-                 aria-label="SWOGE Poker Live"></video>
-          <span class="voile"></span>
-          <span class="dit">ENTER THE ROOM &nbsp;&rarr;</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 7. SWOGE BET -->
-    <section class="acc-sec acc-duo" aria-labelledby="accTBet">
-      <div class="acc-visuel"><video class="film" data-src="media/accueil_bet.mp4" poster="img/site/accueil/bet.webp" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" width="1200" height="800"></video>
-        <a class="sw-b sw-b-plein vif acc-sur" href="swogebet.html">OPEN SWOGE BET &nbsp;&rarr;</a></div>
-      <div class="acc-texte">
-        <div class="acc-tete"><small>SWOGE BET</small><h2 id="accTBet">Real fixtures, real odds</h2></div>
-      <section class="carte carte-p">
-        <div class="tete"><h3>SWOGE SPORTS</h3>
-          <span class="ferme">CLOSES AT KICK-OFF</span></div>
-        <p class="sous">Real fixtures, real odds &mdash; pick a winner and
-          <b>place the bet right here</b>. Six markets on the full board.</p>
-        <div class="onglets" data-groupe="sports">
-          <button class="on vif" data-sport=""><span class="ic">&#9878;</span>All Sports</button>
-          <button class="vif" data-sport="foot"><span class="ic">&#9917;</span>Football</button>
-          <button class="vif" data-sport="tennis"><span class="ic">&#127934;</span>Tennis</button>
-          <button class="vif" data-sport="nba"><span class="ic">&#127936;</span>NBA</button>
-        </div>
-        <div id="gxSports" class="gx-liste" aria-live="polite">
-          <div class="gx-dit">Loading today&rsquo;s fixtures&hellip;</div>
-        </div>
-      </section>
       </div>
     </section>
 
@@ -1298,10 +1234,10 @@ body{ background:#F7F9FC; }
     <!-- 12. LE PIED DE PAGE -->
     <footer class="acc-pied">
       <div class="acc-pied-g">
-        <div><b>PLAY</b><a class="vif" href="games.html">Casino</a><a class="vif" href="swogebet.html">Sports</a><a class="vif" href="nexus.html">SWOGE World</a><a class="vif" href="swoge_poker.html">Poker</a></div>
+        <div><b>PLAY</b><a class="vif" href="nexus.html">SWOGE World</a></div>
         <!-- 17/10/2026 : les outils de lecture (Smart Money, Polymarket, Scan, OSINT, Security)
              n etaient relies a AUCUNE page du site — un robot ne les trouvait que par le sitemap. -->
-        <div><b>AI &amp; TOOLS</b><a class="vif" href="swoge_ai.html">AI Trading</a><a class="vif" href="swoge_smart_money.html">Smart Money</a><a class="vif" href="swoge_polymarket.html">Polymarket Edge</a><a class="vif" href="swoge_scan.html">Token Scan</a><a class="vif" href="swoge_osint.html">OSINT</a><a class="vif" href="swoge_security.html">Security</a></div>
+        <div><b>AI &amp; TOOLS</b><a class="vif" href="swoge_ai.html">AI Trading</a><a class="vif" href="swoge_smart_money.html">Smart Money</a><a class="vif" href="swoge_scan.html">Token Scan</a><a class="vif" href="swoge_osint.html">OSINT</a><a class="vif" href="swoge_security.html">Security</a></div>
         <div><b>AGENTS</b><a class="vif" href="swoge_agents.html">Agents</a><a class="vif" href="studio.html">Studio</a><a class="vif" href="swoge_cinema.html">AI Cinema</a><a class="vif" href="agent_passport.html">Agent Passport</a><a class="vif" href="swogeagentic_api.html">Developers</a></div>
         <div><b>$SWOGE</b><a class="vif" href="swoge_wallet.html">Wallet</a><a class="vif" href="launchpad.html">Launchpad</a><a class="vif" href="whitepaper.html">Docs</a><a class="vif" href="https://dexscreener.com/robinhood/0x2dc0fb72d9284228046cc95910eeaabebfe48456" target="_blank" rel="noopener">Chart &#8599;</a></div>
         <div><b>COMMUNITY</b><a class="vif" href="https://x.com/SwoleDogeSwoge" target="_blank" rel="noopener">X &#8599;</a><a class="vif" href="https://t.me/swoleswoge" target="_blank" rel="noopener">Telegram &#8599;</a></div>
@@ -1378,8 +1314,8 @@ body{ background:#F7F9FC; }
      `ethers` vient avec : c est lui qui signe les retraits. C est le seul
      poids ajoute a l accueil, et il ne l est que parce qu on y depose. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
-<script src="stakebubble.min.js?v=a481bde5"></script>
-<script src="swogecompte.js?v=2e1921ce"></script>
+<script src="stakebubble.min.js?v=6c632055"></script>
+<script src="swogecompte.js?v=681edc35"></script>
 <!-- La pastille du dollar a cote du solde, le meme fichier que le hall :
      `swogebuy.js` la pose contre `#bal`, deja charge par `stakebubble.js`
      ci-dessus. Sans lui l accueil montre le solde en $SWOGE mais jamais son
@@ -1396,9 +1332,7 @@ body{ background:#F7F9FC; }
 <!-- Le calendrier sportif et le pari sur place, le meme fichier que le hall.
      Il a besoin de `stakebubble.js`, charge plus haut : c est lui qui tient la
      socket et le jeton de session, et deux sockets voudraient dire deux
-     authentifications et deux soldes a garder d accord. -->
-<script src="swogesports.js?v=64716f27" defer></script>
-<style>
+     authentifications et deux soldes a garder d accord. --><style>
 /* ==================== LES PASTILLES DE LA BARRE, AU CLAIR ====================
  *
  * ---- D OU ELLES VIENNENT ----
